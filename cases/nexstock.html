@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NexStock — Case | Edi Rocha</title>
+  <meta name="description" content="Case do NexStock: conciliação entre estoque do sistema e contagem física.">
+  <link rel="stylesheet" href="/demos/assets/style.css">
+</head>
+<body>
+
+  <header class="case-header">
+    <div class="wrap">
+      <a class="back-link" href="/demos/">← Voltar</a>
+      <div class="badges">
+        <span class="badge badge-private">privado</span>
+        <span class="badge badge-status">MVP em desenvolvimento</span>
+      </div>
+      <h1>NexStock</h1>
+      <p class="one-liner">
+        Conciliação entre o estoque do sistema e a contagem física, com rastro
+        de cada divergência.
+      </p>
+    </div>
+  </header>
+
+  <main class="case-body">
+    <div class="wrap">
+
+      <section class="case-section" aria-labelledby="problema">
+        <h2 id="problema">Problema</h2>
+        <p>
+          A divergência entre o estoque registrado no sistema e a contagem física era
+          descoberta tarde e sem rastro. Sem uma conciliação clara, não dava para saber
+          onde o número se perdeu nem o que fazer a respeito.
+        </p>
+      </section>
+
+      <section class="case-section" aria-labelledby="solucao">
+        <h2 id="solucao">Solução</h2>
+        <ul class="bullets">
+          <li>Upload de CSV ou Excel com a contagem física.</li>
+          <li>Conciliação automática entre o sistema e a contagem.</li>
+          <li>Relatório de discrepâncias em CSV, Excel ou PDF.</li>
+          <li>Contagem offline em PWA, com leitura de código de barras.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" aria-labelledby="como-funciona">
+        <h2 id="como-funciona">Como funciona</h2>
+        <div class="diagram" role="img" aria-label="PWA React envia dados para uma API Java com Spring Boot, que persiste em PostgreSQL.">
+          <div class="diagram-box">
+            <strong>Front</strong>
+            <span>React 18 PWA (offline-first)</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">→</span>
+          <div class="diagram-box">
+            <strong>API</strong>
+            <span>Java 21 + Spring Boot 3</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">→</span>
+          <div class="diagram-box">
+            <strong>Banco</strong>
+            <span>PostgreSQL 16 com migrations Flyway</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="stack">
+        <h2 id="stack">Stack</h2>
+        <ul class="tags">
+          <li>Java 21</li>
+          <li>Spring Boot 3</li>
+          <li>Spring Security + JWT</li>
+          <li>Flyway</li>
+          <li>Apache POI</li>
+          <li>iText 7</li>
+          <li>React 18</li>
+          <li>Vite</li>
+          <li>Tailwind</li>
+          <li>PWA</li>
+          <li>Dexie</li>
+          <li>Testcontainers</li>
+        </ul>
+      </section>
+
+      <section class="case-section" aria-labelledby="status">
+        <h2 id="status">Status</h2>
+        <p>
+          MVP em desenvolvimento. O fluxo de conciliação e a contagem offline estão
+          implementados e em fase de validação.
+        </p>
+      </section>
+
+      <section class="case-section" aria-labelledby="cta">
+        <h2 id="cta">Falar sobre o projeto</h2>
+        <div class="cta">
+          <p>Quer entender o NexStock com mais detalhes?</p>
+          <div class="cta-actions">
+            <a class="btn primary" href="mailto:esrocha85@gmail.com?subject=NexStock">Falar sobre o projeto</a>
+          </div>
+        </div>
+      </section>
+
+      <p style="margin-top:36px"><a class="back-link" href="/demos/">← Voltar</a></p>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© Edi Rocha</span>
+      <div class="footer-links">
+        <a href="mailto:esrocha85@gmail.com">esrocha85@gmail.com</a>
+        <a href="https://www.linkedin.com/in/edi-rocha/">LinkedIn</a>
+        <a href="https://github.com/edisrocha">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NexMatch — Case | Edi Rocha</title>
+  <meta name="description" content="Case do NexMatch: triagem de currículos e vagas com compatibilidade calculada.">
+  <link rel="stylesheet" href="/demos/assets/style.css">
+</head>
+<body>
+
+  <header class="case-header">
+    <div class="wrap">
+      <a class="back-link" href="/demos/">← Voltar</a>
+      <div class="badges">
+        <span class="badge badge-private">privado</span>
+        <span class="badge badge-status">em produção</span>
+      </div>
+      <h1>NexMatch</h1>
+      <p class="one-liner">
+        Plataforma que conecta candidatos e vagas por compatibilidade calculada,
+        em vez de triagem manual em planilhas.
+      </p>
+    </div>
+  </header>
+
+  <main class="case-body">
+    <div class="wrap">
+
+      <section class="case-section" aria-labelledby="problema">
+        <h2 id="problema">Problema</h2>
+        <p>
+          A triagem de currículos e vagas era feita em planilhas e e-mail, sem um critério
+          consistente de compatibilidade. O resultado era comparação manual, difícil de
+          auditar e propensa a perder bons candidatos pelo caminho.
+        </p>
+      </section>
+
+      <section class="case-section" aria-labelledby="solucao">
+        <h2 id="solucao">Solução</h2>
+        <ul class="bullets">
+          <li>Cadastro de vagas e candidatos em um único lugar.</li>
+          <li>Motor de match que calcula a compatibilidade entre perfil e vaga.</li>
+          <li>Painel para acompanhar candidaturas e o andamento de cada processo.</li>
+          <li>Deploy contínuo, com a aplicação publicada na nuvem.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" aria-labelledby="como-funciona">
+        <h2 id="como-funciona">Como funciona</h2>
+        <div class="diagram" role="img" aria-label="Front-end React envia requisições para uma API em Go, que persiste os dados em PostgreSQL.">
+          <div class="diagram-box">
+            <strong>Front</strong>
+            <span>React 18 (Vite)</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">→</span>
+          <div class="diagram-box">
+            <strong>API</strong>
+            <span>Go (Chi + pgx)</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">→</span>
+          <div class="diagram-box">
+            <strong>Banco</strong>
+            <span>PostgreSQL 16</span>
+          </div>
+        </div>
+        <p style="margin-top:14px;font-size:.88rem">
+          Docker para empacotar os serviços e Render para hospedar.
+        </p>
+      </section>
+
+      <section class="case-section" aria-labelledby="stack">
+        <h2 id="stack">Stack</h2>
+        <ul class="tags">
+          <li>Go</li>
+          <li>Chi</li>
+          <li>pgx</li>
+          <li>React 18</li>
+          <li>Vite</li>
+          <li>Tailwind</li>
+          <li>PostgreSQL 16</li>
+          <li>Docker</li>
+          <li>Render</li>
+        </ul>
+      </section>
+
+      <section class="case-section" aria-labelledby="status">
+        <h2 id="status">Status</h2>
+        <p>
+          Em produção, em uso contínuo. A aplicação está publicada e recebe entregas
+          por deploy contínuo.
+        </p>
+      </section>
+
+      <section class="case-section" aria-labelledby="cta">
+        <h2 id="cta">Falar sobre o projeto</h2>
+        <div class="cta">
+          <p>Quer entender o NexMatch com mais detalhes?</p>
+          <div class="cta-actions">
+            <a class="btn primary" href="mailto:esrocha85@gmail.com?subject=NexMatch">Falar sobre o projeto</a>
+            <a class="btn" href="https://www.nexmatch.com.br">Ver o site</a>
+          </div>
+        </div>
+      </section>
+
+      <p style="margin-top:36px"><a class="back-link" href="/demos/">← Voltar</a></p>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© Edi Rocha</span>
+      <div class="footer-links">
+        <a href="mailto:esrocha85@gmail.com">esrocha85@gmail.com</a>
+        <a href="https://www.linkedin.com/in/edi-rocha/">LinkedIn</a>
+        <a href="https://github.com/edisrocha">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
