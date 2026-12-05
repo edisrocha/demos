@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeuGiro — Case | Edi Rocha</title>
+  <meta name="description" content="Case do MeuGiro: PWA offline-first para operação em campo, com fila local de operações e sincronização quando a rede volta.">
+  <meta property="og:title" content="MeuGiro — Case | Edi Rocha">
+  <meta property="og:description" content="PWA que funciona offline e sincroniza depois, para operação em campo onde a conexão cai.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://edisrocha.github.io/demos/cases/meugiro.html">
+  <link rel="icon" type="image/svg+xml" href="/demos/favicon.svg">
+  <link rel="stylesheet" href="/demos/assets/style.css">
+</head>
+<body>
+
+  <header class="case-header">
+    <div class="wrap">
+      <a class="back-link" href="/demos/">← Voltar</a>
+      <div class="badges">
+        <span class="badge badge-private">privado</span>
+        <span class="badge badge-status">em desenvolvimento</span>
+      </div>
+      <h1>MeuGiro</h1>
+      <p class="one-liner">
+        PWA offline-first para operação em campo: registra o trabalho mesmo sem
+        conexão e sincroniza quando a rede volta.
+      </p>
+    </div>
+  </header>
+
+  <main class="case-body">
+    <div class="wrap">
+
+      <section class="case-section" aria-labelledby="problema">
+        <h2 id="problema">Problema</h2>
+        <p>
+          A operação em campo dependia de papel e planilha, e a conexão caía
+          justamente onde o trabalho acontece. O registro do dia ficava incompleto
+          e a consolidação dependia de redigitar tudo no escritório.
+        </p>
+      </section>
+
+      <section class="case-section" aria-labelledby="solucao">
+        <h2 id="solucao">Solução</h2>
+        <ul class="bullets">
+          <li>PWA que funciona offline e sincroniza depois.</li>
+          <li>Fila local de operações pendentes, enviada quando há rede.</li>
+          <li>Leitura de código pelo dispositivo.</li>
+          <li>API própria com autenticação.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" aria-labelledby="como-funciona">
+        <h2 id="como-funciona">Como funciona</h2>
+        <div class="diagram" role="img" aria-label="PWA em React com Dexie guarda as operações em cache local e envia para uma API em Go com autenticação JWT, que grava no PostgreSQL 16.">
+          <div class="diagram-box">
+            <strong>Front</strong>
+            <span>PWA React + Dexie (cache local)</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">→</span>
+          <div class="diagram-box">
+            <strong>API</strong>
+            <span>Go (Chi + pgx, JWT)</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">→</span>
+          <div class="diagram-box">
+            <strong>Banco</strong>
+            <span>PostgreSQL 16</span>
+          </div>
+        </div>
+        <p style="margin-top:14px;font-size:.88rem">
+          Os dados ficam em cache local e sobem para a API quando a rede volta.
+        </p>
+      </section>
+
+      <section class="case-section" aria-labelledby="stack">
+        <h2 id="stack">Stack</h2>
+        <ul class="tags">
+          <li>Go</li>
+          <li>Chi</li>
+          <li>pgx</li>
+          <li>PostgreSQL 16</li>
+          <li>React</li>
+          <li>Vite</li>
+          <li>Tailwind</li>
+          <li>Dexie.js</li>
+          <li>html5-qrcode</li>
+          <li>Docker</li>
+          <li>Render</li>
+        </ul>
+      </section>
+
+      <section class="case-section" aria-labelledby="status">
+        <h2 id="status">Status</h2>
+        <p>
+          Em desenvolvimento. O modo offline, a fila de sincronização e a leitura
+          de código estão implementados e em fase de validação em campo.
+        </p>
+      </section>
+
+      <section class="case-section" aria-labelledby="cta">
+        <h2 id="cta">Falar sobre o projeto</h2>
+        <div class="cta">
+          <p>Quer entender o MeuGiro com mais detalhes?</p>
+          <div class="cta-actions">
+            <a class="btn primary" href="mailto:esrocha85@gmail.com?subject=MeuGiro">Falar sobre o projeto</a>
+          </div>
+        </div>
+      </section>
+
+      <p style="margin-top:36px"><a class="back-link" href="/demos/">← Voltar</a></p>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© Edi Rocha</span>
+      <div class="footer-links">
+        <a href="mailto:esrocha85@gmail.com">esrocha85@gmail.com</a>
+        <a href="https://www.linkedin.com/in/edi-rocha/">LinkedIn</a>
+        <a href="https://github.com/edisrocha">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

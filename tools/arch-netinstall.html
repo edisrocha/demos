@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>arch-netinstall — Ferramenta | Edi Rocha</title>
+  <meta name="description" content="arch-netinstall: instalação one-shot e reprodutível do Arch Linux a partir do ISO oficial, em fases com pré-checagem antes de tocar no disco.">
+  <meta property="og:title" content="arch-netinstall — Ferramenta | Edi Rocha">
+  <meta property="og:description" content="Instalação one-shot e reprodutível do Arch Linux: preflight, disco, pacstrap, chroot e pós-instalação.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://edisrocha.github.io/demos/tools/arch-netinstall.html">
+  <link rel="icon" type="image/svg+xml" href="/demos/favicon.svg">
+  <link rel="stylesheet" href="/demos/assets/style.css">
+</head>
+<body>
+
+  <header class="case-header">
+    <div class="wrap">
+      <a class="back-link" href="/demos/#ferramentas">← Voltar</a>
+      <div class="badges">
+        <span class="badge badge-public">público</span>
+      </div>
+      <h1>arch-netinstall</h1>
+      <p class="one-liner">
+        Instalação one-shot e reprodutível do Arch Linux a partir do ISO oficial,
+        em fases que se validam antes de seguir.
+      </p>
+    </div>
+  </header>
+
+  <main class="case-body">
+    <div class="wrap">
+
+      <section class="case-section" aria-labelledby="o-que-e">
+        <h2 id="o-que-e">O que é</h2>
+        <p>
+          Um instalador em Bash para transformar o ISO oficial do Arch Linux em um
+          sistema pronto para uso, com o mesmo resultado a cada execução. Cada etapa
+          é separada em uma fase e confere o estado anterior antes de continuar.
+        </p>
+      </section>
+
+      <section class="case-section" aria-labelledby="o-que-faz">
+        <h2 id="o-que-faz">O que faz</h2>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Fase</th>
+                <th scope="col">O que faz</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>00-preflight</code></td>
+                <td>Valida UEFI, rede, NTP, espelhos e confere os nomes de pacote antes de apagar o disco.</td>
+              </tr>
+              <tr>
+                <td><code>10-disk</code></td>
+                <td>Particiona em GPT: ESP de 2&nbsp;GB, swap de 8&nbsp;GB e raiz em ext4.</td>
+              </tr>
+              <tr>
+                <td><code>20-pacstrap</code></td>
+                <td>Instala a base, aplica o manifesto de pacotes e gera o fstab.</td>
+              </tr>
+              <tr>
+                <td><code>30-chroot</code></td>
+                <td>Locale, fuso horário e teclado, usuário, serviços, LightDM, mkinitcpio, systemd-boot, dotfiles e timers.</td>
+              </tr>
+              <tr>
+                <td><code>40-post</code></td>
+                <td>Dotfiles com backup, unidades <code>systemd --user</code>, configuração do Git e clones.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:14px;font-size:.88rem">
+          Resultado: XFCE + i3 com autologin, Docker, Go/Node e timers de backup e
+          limpeza de cache.
+        </p>
+      </section>
+
+      <section class="case-section" aria-labelledby="stack">
+        <h2 id="stack">Stack</h2>
+        <ul class="tags">
+          <li>Bash</li>
+          <li>archiso</li>
+          <li>systemd</li>
+        </ul>
+      </section>
+
+      <section class="case-section" aria-labelledby="como-usar">
+        <h2 id="como-usar">Como usar</h2>
+        <ol class="bullets">
+          <li>Inicie a máquina pelo ISO oficial do Arch Linux, em modo UEFI.</li>
+          <li>Obtenha o repositório e execute as fases na ordem numérica.</li>
+          <li>
+            O <code>00-preflight</code> interrompe a instalação se encontrar
+            impedimento — é ele que garante que nada seja escrito no disco antes da
+            validação.
+          </li>
+          <li>Depois da instalação, o <code>40-post</code> deixa o ambiente de usuário pronto.</li>
+        </ol>
+      </section>
+
+      <section class="case-section" aria-labelledby="repositorio">
+        <h2 id="repositorio">Repositório</h2>
+        <div class="cta">
+          <p>Código e instruções no GitHub.</p>
+          <div class="cta-actions">
+            <a class="btn primary" href="https://github.com/edisrocha/arch-netinstall" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <p style="margin-top:36px"><a class="back-link" href="/demos/#ferramentas">← Voltar</a></p>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© Edi Rocha</span>
+      <div class="footer-links">
+        <a href="mailto:esrocha85@gmail.com">esrocha85@gmail.com</a>
+        <a href="https://www.linkedin.com/in/edi-rocha/">LinkedIn</a>
+        <a href="https://github.com/edisrocha">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

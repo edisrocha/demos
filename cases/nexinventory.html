@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NexInventory — Case | Edi Rocha</title>
+  <meta name="description" content="Case do NexInventory: contagem de inventário por QR code e código de barras, com tratamento dos dados e dashboard do cliente.">
+  <meta property="og:title" content="NexInventory — Case | Edi Rocha">
+  <meta property="og:description" content="Contagem de inventário no celular, com leitura de código e dashboard consolidado por empresa.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://edisrocha.github.io/demos/cases/nexinventory.html">
+  <link rel="icon" type="image/svg+xml" href="/demos/favicon.svg">
+  <link rel="stylesheet" href="/demos/assets/style.css">
+</head>
+<body>
+
+  <header class="case-header">
+    <div class="wrap">
+      <a class="back-link" href="/demos/">← Voltar</a>
+      <div class="badges">
+        <span class="badge badge-private">privado</span>
+        <span class="badge badge-status">em desenvolvimento</span>
+      </div>
+      <h1>NexInventory</h1>
+      <p class="one-liner">
+        Contagem de inventário no celular, com leitura de código e dashboard
+        consolidado para o cliente.
+      </p>
+    </div>
+  </header>
+
+  <main class="case-body">
+    <div class="wrap">
+
+      <section class="case-section" aria-labelledby="problema">
+        <h2 id="problema">Problema</h2>
+        <p>
+          As contagens de inventário eram feitas em planilha: sujeitas a erro de
+          digitação, sem validação do que era coletado e sem uma visão consolidada
+          para o cliente. O resultado chegava tarde e era difícil de conferir.
+        </p>
+      </section>
+
+      <section class="case-section" aria-labelledby="solucao">
+        <h2 id="solucao">Solução</h2>
+        <ul class="bullets">
+          <li>Leitura de QR code e código de barras pelo celular.</li>
+          <li>Motor de tratamento que valida e normaliza os dados coletados.</li>
+          <li>Dashboard do cliente com o resultado da contagem.</li>
+          <li>Isolamento por empresa, com uma base multi-tenant.</li>
+        </ul>
+      </section>
+
+      <section class="case-section" aria-labelledby="como-funciona">
+        <h2 id="como-funciona">Como funciona</h2>
+        <div class="diagram" role="img" aria-label="PWA em React envia os lotes coletados para uma API em Go, que grava no PostgreSQL com isolamento por linha. Um worker em Go processa os lotes.">
+          <div class="diagram-box">
+            <strong>Front</strong>
+            <span>PWA React (leitura pelo celular)</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">→</span>
+          <div class="diagram-box">
+            <strong>API</strong>
+            <span>Go (Chi + pgx)</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">→</span>
+          <div class="diagram-box">
+            <strong>Banco</strong>
+            <span>PostgreSQL 16 com RLS</span>
+          </div>
+        </div>
+        <p style="margin-top:14px;font-size:.88rem">
+          Um worker em Go processa os lotes coletados antes de consolidar o resultado.
+        </p>
+      </section>
+
+      <section class="case-section" aria-labelledby="stack">
+        <h2 id="stack">Stack</h2>
+        <ul class="tags">
+          <li>Go 1.25</li>
+          <li>Chi</li>
+          <li>pgx</li>
+          <li>PostgreSQL 16</li>
+          <li>React 18</li>
+          <li>TypeScript</li>
+          <li>Vite</li>
+          <li>Tailwind</li>
+          <li>Workbox</li>
+          <li>@zxing/browser</li>
+          <li>Docker</li>
+          <li>Render</li>
+        </ul>
+      </section>
+
+      <section class="case-section" aria-labelledby="status">
+        <h2 id="status">Status</h2>
+        <p>
+          Em desenvolvimento. A coleta por leitura de código, o motor de tratamento
+          e o dashboard estão implementados e em fase de validação.
+        </p>
+      </section>
+
+      <section class="case-section" aria-labelledby="cta">
+        <h2 id="cta">Falar sobre o projeto</h2>
+        <div class="cta">
+          <p>Quer entender o NexInventory com mais detalhes?</p>
+          <div class="cta-actions">
+            <a class="btn primary" href="mailto:esrocha85@gmail.com?subject=NexInventory">Falar sobre o projeto</a>
+          </div>
+        </div>
+      </section>
+
+      <p style="margin-top:36px"><a class="back-link" href="/demos/">← Voltar</a></p>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© Edi Rocha</span>
+      <div class="footer-links">
+        <a href="mailto:esrocha85@gmail.com">esrocha85@gmail.com</a>
+        <a href="https://www.linkedin.com/in/edi-rocha/">LinkedIn</a>
+        <a href="https://github.com/edisrocha">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

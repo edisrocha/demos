@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>devops — Ferramenta | Edi Rocha</title>
+  <meta name="description" content="devops: laboratório DevOps 100% local em Arch Linux, com Terraform, Podman, Kind, Ansible, Act, Vagrant e observabilidade.">
+  <meta property="og:title" content="devops — Ferramenta | Edi Rocha">
+  <meta property="og:description" content="Laboratório DevOps local: IaC, containers rootless, Kubernetes local, automação, CI/CD local e observabilidade.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://edisrocha.github.io/demos/tools/devops.html">
+  <link rel="icon" type="image/svg+xml" href="/demos/favicon.svg">
+  <link rel="stylesheet" href="/demos/assets/style.css">
+</head>
+<body>
+
+  <header class="case-header">
+    <div class="wrap">
+      <a class="back-link" href="/demos/#ferramentas">← Voltar</a>
+      <div class="badges">
+        <span class="badge badge-public">público</span>
+      </div>
+      <h1>devops</h1>
+      <p class="one-liner">
+        Laboratório DevOps 100% local em Arch Linux: infraestrutura como código,
+        containers, Kubernetes e observabilidade sem depender de nuvem.
+      </p>
+    </div>
+  </header>
+
+  <main class="case-body">
+    <div class="wrap">
+
+      <section class="case-section" aria-labelledby="o-que-e">
+        <h2 id="o-que-e">O que é</h2>
+        <p>
+          Um ambiente de estudo e prática de DevOps que roda inteiro na máquina
+          local. Cada ferramenta tem seu espaço definido no repositório, de modo que
+          os exercícios podem ser reproduzidos sem conta em provedor de nuvem.
+        </p>
+      </section>
+
+      <section class="case-section" aria-labelledby="o-que-faz">
+        <h2 id="o-que-faz">O que faz</h2>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Ferramenta</th>
+                <th scope="col">Papel no laboratório</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Terraform</td>
+                <td>Infraestrutura como código, com o estado versionado localmente.</td>
+              </tr>
+              <tr>
+                <td>Podman</td>
+                <td>Containers rootless no lugar do Docker.</td>
+              </tr>
+              <tr>
+                <td>Kind</td>
+                <td>Cluster Kubernetes local para testar manifestos.</td>
+              </tr>
+              <tr>
+                <td>Ansible</td>
+                <td>Automação de configuração e playbooks idempotentes.</td>
+              </tr>
+              <tr>
+                <td>Act</td>
+                <td>Execução local dos workflows de CI/CD do GitHub Actions.</td>
+              </tr>
+              <tr>
+                <td>Vagrant</td>
+                <td>Máquinas virtuais descartáveis para cenários isolados.</td>
+              </tr>
+              <tr>
+                <td>Prometheus + Grafana</td>
+                <td>Coleta de métricas e dashboards de observabilidade.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="stack">
+        <h2 id="stack">Stack</h2>
+        <ul class="tags">
+          <li>Terraform</li>
+          <li>Podman</li>
+          <li>Kind</li>
+          <li>Ansible</li>
+          <li>Act</li>
+          <li>Vagrant</li>
+          <li>Prometheus</li>
+          <li>Grafana</li>
+        </ul>
+      </section>
+
+      <section class="case-section" aria-labelledby="como-usar">
+        <h2 id="como-usar">Como usar</h2>
+        <ol class="bullets">
+          <li>Prepare o Arch Linux com as dependências descritas no repositório.</li>
+          <li>Clone o projeto e escolha a ferramenta que quer praticar.</li>
+          <li>Cada pasta é um exercício independente, com o próprio roteiro.</li>
+          <li>Ao terminar, destrua o ambiente local para não deixar recurso solto.</li>
+        </ol>
+      </section>
+
+      <section class="case-section" aria-labelledby="repositorio">
+        <h2 id="repositorio">Repositório</h2>
+        <div class="cta">
+          <p>Código e roteiros no GitHub.</p>
+          <div class="cta-actions">
+            <a class="btn primary" href="https://github.com/edisrocha/devops" target="_blank" rel="noopener">Abrir no GitHub ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <p style="margin-top:36px"><a class="back-link" href="/demos/#ferramentas">← Voltar</a></p>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© Edi Rocha</span>
+      <div class="footer-links">
+        <a href="mailto:esrocha85@gmail.com">esrocha85@gmail.com</a>
+        <a href="https://www.linkedin.com/in/edi-rocha/">LinkedIn</a>
+        <a href="https://github.com/edisrocha">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
